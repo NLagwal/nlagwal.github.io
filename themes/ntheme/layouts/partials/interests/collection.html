@@ -1,0 +1,127 @@
+{{ $page := . }}
+{{ $collection := index hugo.Data.interests .Params.collection }}
+{{ $aspect := default "square" .Params.aspect }}
+
+{{ with $collection.items }}
+
+  <div class="collection-browser" data-collection>
+
+    <div class="collection-controls" hidden>
+
+      <input type="search"
+             data-collection-search
+             aria-label="Search collection"
+             placeholder="Search collection..."
+             autocomplete="off">
+
+      <label class="collection-sort">
+        Sort by
+        <select data-collection-sort>
+          <option value="original">Default</option>
+          <option value="creator">Artist / Creator</option>
+          <option value="title">Title</option>
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+        </select>
+      </label>
+
+    </div>
+
+    <ul class="collection-grid collection-grid--{{ $aspect }}">
+
+    {{ range . }}
+
+      <li class="collection-item"
+          data-title="{{ .title }}"
+          data-creator="{{ or .artist .director .author .studio .creator }}"
+          data-year="{{ .year }}"
+          data-note="{{ .note }}">
+
+        <div class="collection-cover">
+
+          {{ $item := . }}
+
+          {{ with .cover }}
+            {{ with $page.Resources.Get . }}
+
+              {{ $image := . }}
+              {{ $width := 480 }}
+
+              {{ if eq $aspect "original" }}
+                {{ $width = 960 }}
+              {{ end }}
+
+              {{ if gt $image.Width $width }}
+                {{ $image = $image.Resize (printf "%dx webp q82" $width) }}
+              {{ end }}
+
+              <img
+                src="{{ $image.RelPermalink }}"
+                width="{{ $image.Width }}"
+                height="{{ $image.Height }}"
+                alt="{{ default "" $item.alt }}"
+                loading="lazy"
+                decoding="async">
+
+            {{ else }}
+              <span class="collection-placeholder">
+                {{ $item.title }}
+              </span>
+            {{ end }}
+          {{ else }}
+            <span class="collection-placeholder">
+              {{ .title }}
+            </span>
+          {{ end }}
+
+        </div>
+
+        <div class="collection-caption">
+
+          <div class="collection-title">
+            {{ if .url }}
+              <a href="{{ .url }}">{{ .title }}</a>
+            {{ else }}
+              {{ .title }}
+            {{ end }}
+          </div>
+
+          {{ with or .artist .director .author .studio .creator }}
+            <div class="collection-creator">{{ . }}</div>
+          {{ end }}
+
+          {{ with .year }}
+            <div class="collection-year">{{ . }}</div>
+          {{ end }}
+
+          {{ with .note }}
+            <p class="collection-note">{{ . }}</p>
+          {{ end }}
+
+        </div>
+
+      </li>
+
+    {{ end }}
+
+    </ul>
+
+    <p class="collection-no-results"
+       data-collection-empty
+       role="status"
+       hidden>No matching items.</p>
+
+  </div>
+
+  {{ with resources.Get "js/collection.js" }}
+    {{ $script := . | minify }}
+    <script src="{{ $script.RelPermalink }}" defer></script>
+  {{ else }}
+    {{ warnf "ntheme: js/collection.js not found" }}
+  {{ end }}
+
+{{ else }}
+
+  <p class="collection-empty">Nothing here yet.</p>
+
+{{ end }}

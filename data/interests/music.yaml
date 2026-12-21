@@ -1,0 +1,87 @@
+items:
+- title: Би-2
+  artist: Bi-2
+  cover: covers/bi-2-2-08148f4140e8.webp
+  year: 2000
+- title: Сны
+  artist: Chicherina
+  cover: covers/chicherina-724f070148a9.webp
+  year: 2000
+  note: Ту-лу-ла
+- title: Random Access Memories
+  artist: Daft Punk
+  cover: covers/daft-punk-random-access-memories-654b0850992a.webp
+  year: 2013
+- title: One Step Beyond…
+  artist: Madness
+  cover: covers/madness-one-step-beyond-e0714e650749.webp
+  year: 1979
+- title: Этажи
+  artist: Molchat Doma
+  cover: covers/molchat-doma-f2af66de4d1b.webp
+  year: 2018
+- title: Крылья
+  artist: Nautilus Pompilius
+  cover: covers/nautilus-pompilius-2bd088438f83.webp
+  year: 1996
+- title: Cassette
+  artist: SadSvit
+  cover: covers/sadsvit-cassette-c312b4dba301.webp
+  year: 2021
+- title: Персонажі
+  artist: SadSvit
+  cover: covers/sadsvit-827738cb2616.webp
+- title: Kolkhoznyy Pank
+  artist: Sektor Gaza
+  cover: covers/sektor-gaza-kolkhoznyy-pank-021d2ce8d17e.webp
+  year: 1997
+- title: LOVETAP!
+  artist: Smallpools
+  cover: covers/smallpools-lovetap-acac8e7c8952.webp
+  year: 2015
+- title: High Risk Behaviour
+  artist: The Chats
+  cover: covers/the-chats-high-risk-behaviour-36c2a8cede34.webp
+  year: 2020
+- title: Disintegration
+  artist: The Cure
+  cover: covers/the-cure-disintegration-44cdad99aa43.webp
+  year: 1989
+- title: French Exit
+  artist: TV Girl
+  cover: covers/tv-girl-french-exit-336b546a0483.webp
+  year: 2014
+- title: Lalala
+  artist: Y2K & bbno$
+  cover: covers/y2k-bbno-lalala-fd287aeb6e73.webp
+  year: 2019
+- title: Bad Boy
+  artist: YUNG BAE, bbno$, Billy Marchiafava
+  cover: covers/yung-bae-bbno-billy-marchiafava-bad-boy-be67a9b7de66.webp
+  year: 2019
+- title: Избранное
+  artist: Агата Кристи
+  cover: covers/album-c4014e4e08f8.webp
+  year: 2008
+  note: Как на войне
+- title: Птица
+  artist: АукцЫон
+  year: 1993
+  cover: covers/album-5d75728da86a.webp
+  note: Дорога
+- title: Группа крови
+  artist: Кино
+  year: 1988
+  cover: covers/album-e6a2d5a80ee8.webp
+- title: Звезда по имени Солнце
+  artist: Кино
+  cover: covers/album-dce12f5baa33.webp
+  year: 1989
+- title: Последний герой
+  artist: Кино
+  cover: covers/album-1ede5a4392fa.webp
+  year: 1989
+- title: Чёрный альбом
+  artist: Кино
+  cover: covers/album-725e8d3ff3dd.webp
+  year: 1990

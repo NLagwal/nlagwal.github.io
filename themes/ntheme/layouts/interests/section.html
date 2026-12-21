@@ -6,4 +6,34 @@
   {{ .Content }}
 </div>
 
+{{ if .Params.collection }}
+
+  {{ partial "interests/collection.html" . }}
+
+{{ else }}
+
+  {{ with .Sections.ByWeight }}
+    <div class="interest-directory">
+
+      {{ range . }}
+        <section class="interest-entry">
+
+          <h2>
+            <a href="{{ .RelPermalink }}">
+              {{ .Title }}
+            </a>
+          </h2>
+
+          {{ with .Description }}
+            <p>{{ . }}</p>
+          {{ end }}
+
+        </section>
+      {{ end }}
+
+    </div>
+  {{ end }}
+
+{{ end }}
+
 {{ end }}

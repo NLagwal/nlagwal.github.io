@@ -70,16 +70,12 @@
       <a href="{{ . }}">GitHub</a>
     {{ end }}
 
-    {{ with .Site.GetPage "/interests/music" }}
-      <a href="{{ .RelPermalink }}">Music</a>
+    {{ with .Site.Params.links.linkedin }}
+      <a href="{{ . }}">LinkedIn</a>
     {{ end }}
 
-    {{ with .Site.GetPage "/interests/photography" }}
-      <a href="{{ .RelPermalink }}">Photography</a>
-    {{ end }}
-
-    {{ with .Site.GetPage "/interests" }}
-      <a href="{{ .RelPermalink }}">Other interests</a>
+    {{ with .Site.Params.links.email }}
+      <a href="mailto:{{ . }}">Email</a>
     {{ end }}
 
   </div>

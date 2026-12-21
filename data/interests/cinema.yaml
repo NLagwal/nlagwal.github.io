@@ -1,0 +1,19 @@
+items:
+
+  - title: "Брат"
+    director: "Aleksei Balabanov"
+    year: 1997
+    cover: "covers/brat.webp"
+    wikipedia: "Brother (1997 film)"
+
+  - title: "Брат 2"
+    director: "Aleksei Balabanov"
+    year: 2000
+    cover: "covers/brat-2.webp"
+    wikipedia: "Brother 2"
+
+  - title: "Груз 200"
+    director: "Aleksei Balabanov"
+    year: 2007
+    cover: "covers/gruz-200.webp"
+    wikipedia: "Cargo 200 (film)"
