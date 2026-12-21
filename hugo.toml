@@ -1,0 +1,30 @@
+theme = "ntheme"
+title = "Nakul Lagwal"
+
+[params]
+title = "Nakul Lagwal"
+description = "Systems engineering and AI"
+themeStyle = "original"
+generateSocialCard = false
+dateFormat = "2006-01-02"
+
+[params.author]
+name = "Nakul Lagwal"
+
+[[menus.main]]
+name = "Home"
+url = "/"
+weight = 1
+
+[[menus.main]]
+name = "Blog"
+url = "/posts/"
+weight = 2
+
+[[menus.main]]
+name = "GitHub"
+url = "https://github.com/NLagwal"
+weight = 3
+
+[markup.highlight]
+noClasses = false

@@ -1,193 +1,251 @@
-body {
-  font-family: Verdana, sans-serif;
-  margin: auto;
-  padding: 20px;
-  max-width: 720px;
-  text-align: left;
-  background-color: #1D1A20;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  line-height: 1.5;
-  color: #c9d1d9;
+/* =========================================================
+   01. Font definitions
+   ========================================================= */
+
+@font-face {
+    font-family: "Inter";
+    src: url("/fonts/InterVariable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
+@font-face {
+    font-family: "Inter";
+    src: url("/fonts/InterVariable-Italic.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+
+/* =========================================================
+   02. Design tokens
+   ========================================================= */
+
+:root {
+    color-scheme: dark;
+
+    /* Typography */
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-mono: "Blex Mono Web", "BlexMono Nerd Font Mono",
+                 "BlexMono Nerd Font",
+                 "IBM Plex Mono",
+                 monospace;
+
+    /* Layout */
+    --content-width: 720px;
+    --wide-content-width: 1000px;
+    --sidebar-width: 220px;
+    --page-padding: 20px;
+
+    /* Hroza Dark */
+    --bg: #1D1A20;
+    --surface: #252229;
+    --surface-elevated: #2D2932;
+    --border: #464149;
+
+    --text: #E6E7E9;
+    --text-muted: #A3A0A8;
+
+    --accent: #D3273F;
+    --link: #EF5366;
+    --link-hover: #FF8493;
+    --blue: #7C9CFF;
+
+    --highlight: #FBF1C7;
+    --warning: #D79921;
+    --success: #5ABF80;
+    --error: #EF5366;
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        color-scheme: light;
+
+        /* Hroza Light */
+        --bg: #F7F4F8;
+        --surface: #EDE9EF;
+        --surface-elevated: #E3DEE7;
+        --border: #C5BFC9;
+
+        --text: #26232A;
+        --text-muted: #625E68;
+
+        --link: #B51E36;
+        --link-hover: #A3182D;
+        --blue: #0055FF;
+
+        --warning: #875A00;
+        --success: #216E42;
+        --error: #B51E36;
+    }
+}
+
+
+/* =========================================================
+   03. Global styles
+   ========================================================= */
+
+html,
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+body {
+    max-width: var(--content-width);
+    margin: auto;
+    padding: var(--page-padding);
+
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
+
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+::selection {
+    background: var(--link);
+    color: var(--bg);
+}
+
+
+/* =========================================================
+   04. Typography
+   ========================================================= */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.1875rem; }
+h4 { font-size: 1rem; }
+h5 { font-size: 0.875rem; }
+h6 { font-size: 0.8125rem; }
+
 strong,
 b {
-  color: #eee;
+    color: var(--text);
 }
 
-a {
-  color: #8cc2dd;
-}
-
-.title {
-  text-decoration: none;
-  border: 0;
-}
-.title h1 {
-  font-size: 24px;
-  margin: 19.92px 0 19.92px 0;
-}
-
-.title span {
-  font-weight: 400;
-}
-
-nav a {
-  margin-right: 10px;
-}
-
-textarea {
-  background-color: #252525;
-  color: #ddd;
-  width: 100%;
-  font-size: 16px;
-}
-
-input {
-  background-color: #252525;
-  color: #ddd;
-  font-size: 16px;
+small {
+    color: var(--text-muted);
 }
 
 content {
-  line-height: 1.6;
+    line-height: 1.7;
 }
 
-table {
-  width: 100%;
+mark {
+    background: var(--highlight);
+    color: #26232A;
 }
 
-table,
-th,
-td {
-  border: 1px solid;
-  border-collapse: collapse;
-  border-color: #c9d1d9;
-  padding: 5px;
+
+/* =========================================================
+   05. Links
+   ========================================================= */
+
+a,
+a:visited {
+    color: var(--link);
 }
 
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-code {
-  padding: 2px 5px;
-  color: #f8f8f2;
-  background-color: #282a36;
-}
-
-pre code {
-  display: block;
-  padding: 20px;
-  white-space: pre-wrap;
-  font-size: 14px;
-  overflow-x: auto;
-  text-wrap: nowrap;
-}
-
-blockquote {
-  border-left: 1px solid #999;
-  color: #ccc;
-  padding-left: 20px;
-  font-style: italic;
-}
-
-footer {
-  padding: 25px;
-  text-align: center;
-}
-
-.helptext {
-  color: #aaa;
-  font-size: small;
-}
-
-.errorlist {
-  color: #eba613;
-  font-size: small;
-}
-
-/* blog posts */
-ul.blog-posts {
-  list-style-type: none;
-  padding: unset;
-}
-
-ul.blog-posts li {
-  display: flex;
-  margin-bottom: 10px;
-}
-
-ul.blog-posts li span {
-  flex: 0 0 130px;
-}
-
-ul.blog-posts li a:visited {
-  color: #8b6fcb;
-}
-
-a.blog-tags {
-  line-height: 2;
-  margin-right: 12px;
-}
-
-h3.blog-filter {
-  margin-bottom: 0;
+a:hover {
+    color: var(--link-hover);
 }
 
 .disabled {
-  color: currentColor;
-  cursor: not-allowed;
-  opacity: 0.7;
+    color: currentColor;
+    cursor: not-allowed;
+    opacity: 0.7;
 }
 
-p.byline {
-  font-style: italic;
+
+/* =========================================================
+   06. Header and navigation
+   ========================================================= */
+
+body > header {
+    display: block;
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 16px;
 }
 
-/* "Skip to main content" link */
-.skip-link {
-  position: absolute;
-  top: 5;
-  transform: translateY(-600%);
-  transition: transform 0.5s;
-  background-color: #1d1f27;
-  padding: 6px;
+.title {
+    font-family: var(--font-mono);
+    color: var(--text);
+    text-decoration: none;
+    border: 0;
 }
 
-.skip-link:focus {
-  transform: translateY(0%);
+.title h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 19.92px 0;
 }
 
-figure {
-  margin-inline-start: 0em;
-  margin-inline-end: 0em;
+.title span {
+    font-weight: 400;
 }
 
-figcaption > p {
-  margin-block-start: 0px;
-  text-align: center;
-  font-style: italic;
-  color: #ccc;
+nav {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
 }
 
-/* Optional article table of contents */
+nav a {
+    margin-right: 10px;
+    color: var(--text-muted);
+}
+
+nav a:hover {
+    color: var(--link);
+}
+
+
+/* =========================================================
+   07. Main layout
+   ========================================================= */
+
+body > main {
+    display: block;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+}
+
+
+/* =========================================================
+   08. Article layout and table of contents
+   ========================================================= */
+
+.article-layout {
+    width: 100%;
+}
 
 .article-content {
     min-width: 0;
 }
 
+.article-toc,
+.article-toc nav {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
 .article-toc {
     margin-bottom: 2rem;
-    font-size: 0.85em;
 }
 
 .article-toc nav ul {
@@ -203,16 +261,222 @@ figcaption > p {
     margin-bottom: 0.35rem;
 }
 
-/* Two-column layout on sufficiently wide screens */
+
+/* =========================================================
+   09. Code and preformatted text
+   ========================================================= */
+
+code, pre, kbd, samp {
+    font-family: var(--font-mono);
+}
+
+code,
+pre {
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+code {
+    padding: 2px 5px;
+}
+
+pre code {
+    display: block;
+    padding: 20px;
+    font-size: inherit;
+    white-space: pre-wrap;
+    text-wrap: nowrap;
+    overflow-x: auto;
+}
+
+
+/* =========================================================
+   10. Tables
+   ========================================================= */
+
+table {
+    width: 100%;
+}
+
+table,
+th,
+td {
+    border: 1px solid var(--border);
+    border-collapse: collapse;
+    padding: 5px;
+}
+
+
+/* =========================================================
+   11. Blockquotes and separators
+   ========================================================= */
+
+blockquote {
+    border-left: 1px solid var(--accent);
+    color: var(--text-muted);
+    padding-left: 20px;
+    font-style: italic;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+}
+
+
+/* =========================================================
+   12. Images and figures
+   ========================================================= */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+figure {
+    margin-inline-start: 0;
+    margin-inline-end: 0;
+}
+
+figcaption > p {
+    margin-block-start: 0;
+    text-align: center;
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+
+/* =========================================================
+   13. Forms and status messages
+   ========================================================= */
+
+textarea,
+input,
+select {
+    background: var(--surface);
+    color: var(--text);
+}
+
+textarea,
+input {
+    font-size: 16px;
+}
+
+textarea {
+    width: 100%;
+}
+
+.helptext {
+    color: var(--text-muted);
+    font-size: small;
+}
+
+.errorlist {
+    color: var(--warning);
+    font-size: small;
+}
+
+
+/* =========================================================
+   14. Post listings and tags
+   ========================================================= */
+
+ul.blog-posts {
+    list-style-type: none;
+    padding: unset;
+}
+
+ul.blog-posts li {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+ul.blog-posts li span {
+    flex: 0 0 130px;
+}
+
+a.blog-tags {
+    color: var(--warning);
+    line-height: 2;
+    margin-right: 12px;
+}
+
+h3.blog-filter {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   15. Metadata
+   ========================================================= */
+
+time,
+.byline,
+footer {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+p.byline {
+    font-style: italic;
+}
+
+
+/* =========================================================
+   16. Footer
+   ========================================================= */
+
+body > footer {
+    display: block;
+    clear: both;
+    width: 100%;
+    box-sizing: border-box;
+
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+    padding: 16px 25px 25px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   17. Accessibility
+   ========================================================= */
+
+.skip-link {
+    position: absolute;
+    top: 5px;
+    transform: translateY(-600%);
+    transition: transform 0.5s;
+    background: var(--surface);
+    padding: 6px;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   18. Responsive layouts
+   ========================================================= */
+
 @media (min-width: 1000px) {
 
     body:has(.article-layout--with-toc) {
-        max-width: 1000px;
+        max-width: var(--wide-content-width);
     }
 
     .article-layout--with-toc {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 220px;
+        grid-template-columns:
+            minmax(0, 1fr) var(--sidebar-width);
         grid-template-areas: "article toc";
         gap: 2rem;
         align-items: start;
@@ -224,90 +488,223 @@ figcaption > p {
 
     .article-toc {
         grid-area: toc;
-        margin-bottom: 0;
-    }
-}
-
-@media (min-width: 1000px) {
-    .article-toc {
         position: sticky;
         top: 24px;
         align-self: start;
+
+        margin-bottom: 0;
         max-height: calc(100vh - 48px);
         overflow-y: auto;
-    }
-}
 
-/* Structural separators */
-
-body > header {
-    border-bottom: 1px solid var(--text-color);
-    border-bottom-color: color-mix(
-        in srgb, currentColor 18%, transparent
-    );
-    padding-bottom: 16px;
-    margin-bottom: 32px;
-}
-
-body > footer:not(:empty) {
-    border-top: 1px solid color-mix(
-        in srgb, currentColor 18%, transparent
-    );
-    padding-top: 16px;
-    margin-top: 40px;
-}
-
-@media (min-width: 1000px) {
-    .article-toc {
-        border-left: 1px solid color-mix(
-            in srgb, currentColor 18%, transparent
-        );
+        border-left: 1px solid var(--border);
         padding-left: 16px;
     }
 }
 
-hr {
+/* Self-hosted Blex Mono */
+
+@font-face {
+    font-family: "Blex Mono Web";
+    src: url("/fonts/BlexMono-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Blex Mono Web";
+    src: url("/fonts/BlexMono-SemiBold.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Blex Mono Web";
+    src: url("/fonts/BlexMono-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Blex Mono Web";
+    src: url("/fonts/BlexMono-Italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Code block component */
+
+pre {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow-x: auto;
+}
+
+pre code {
+    padding: 16px;
+    white-space: pre;
+    overflow-x: visible;
+}
+
+:not(pre) > code {
+    border-radius: 3px;
+}
+
+/* Content table component */
+
+main table:not(.lntable) {
+    width: 100%;
     border: 0;
-    border-top: 1px solid color-mix(
-        in srgb, currentColor 18%, transparent
-    );
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.875rem;
+}
+
+main table:not(.lntable) :is(th, td) {
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+}
+
+main table:not(.lntable) th {
+    background: var(--surface);
+    font-weight: 600;
+}
+
+main table:not(.lntable) tbody tr:hover {
+    background: var(--surface);
+}
+
+
+/* Blockquote component */
+
+blockquote {
+    margin: 1.5rem 0;
+    padding: 12px 20px;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    color: var(--text);
+    font-style: normal;
+}
+
+blockquote > :first-child {
+    margin-top: 0;
+}
+
+blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+blockquote cite {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-style: italic;
+}
+
+
+/* Tags and article metadata */
+
+a.blog-tags,
+a.blog-tags:visited {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--warning);
+    text-decoration: none;
+    display: inline-block;
+    margin-right: 12px;
+    line-height: 2;
+}
+
+a.blog-tags:hover {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+p.byline {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-style: normal;
+    color: var(--text-muted);
+}
+
+
+/* Images and figures */
+
+main img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+}
+
+figure {
     margin: 2rem 0;
 }
 
-/* Full-width structural boundaries */
-
-body > header {
+figure img {
     display: block;
-    border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 16px;
+    margin: 0 auto;
 }
 
-body > main {
-    display: block;
-    border-top: 1px solid currentColor;
-    border-top-color: color-mix(
-        in srgb, currentColor 30%, transparent
-    );
-    padding-top: 24px;
+figcaption,
+figcaption > p {
+    margin: 0.75rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-style: normal;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--text-muted);
 }
 
-body > footer {
-    display: block;
-    clear: both;
-    width: 100%;
-    box-sizing: border-box;
-    border-top: 1px solid currentColor;
-    border-top-color: color-mix(
-        in srgb, currentColor 30%, transparent
-    );
-    margin-top: 40px;
-    padding-top: 16px;
+
+/* Links and interactive states */
+
+a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 120ms ease;
 }
 
-/* Restrict column layout to the article container */
+main p a,
+main li a {
+    text-decoration-line: underline;
+}
 
-.article-layout {
-    width: 100%;
+/* Keep supplementary navigation clean */
+
+nav a,
+a.blog-tags,
+a.title {
+    text-decoration: none;
+}
+
+nav a:hover,
+a.blog-tags:hover {
+    text-decoration: underline;
+}
+
+/* Keyboard accessibility */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    a,
+    .skip-link {
+        transition: none;
+    }
 }
 
