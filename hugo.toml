@@ -48,6 +48,7 @@ weight = 60
 noClasses = false
 
 [params.links]
+signal = "https://signal.me/#eu/Pmbl9_CwaddyAScLJEQg66ZgDx0CJrHlNQaZ67lgbKHfRn4E00BKQa_ZYIftIiBu"
 github = "https://github.com/NLagwal"
-linkedin = ""
-email = ""
+linkedin = "https://www.linkedin.com/in/nakullagwal/"
+email = "nakullagwal@gmail.com"

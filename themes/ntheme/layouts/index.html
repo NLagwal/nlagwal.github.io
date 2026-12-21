@@ -78,6 +78,10 @@
       <a href="mailto:{{ . }}">Email</a>
     {{ end }}
 
+  {{ with .Site.Params.links.signal }}
+    <a href="{{ . }}">Signal</a>
+  {{ end }}
+
   </div>
 
 </section>

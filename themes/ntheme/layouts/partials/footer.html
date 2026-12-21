@@ -12,6 +12,10 @@
     <a href="mailto:{{ . }}">Email</a>
   {{ end }}
 
+  {{ with .Site.Params.links.signal }}
+    <a href="{{ . }}">Signal</a>
+  {{ end }}
+
   {{ with .Site.Home.OutputFormats.Get "rss" }}
     <a href="{{ .RelPermalink }}">RSS</a>
   {{ end }}
