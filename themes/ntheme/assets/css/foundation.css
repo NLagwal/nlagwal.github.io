@@ -285,13 +285,18 @@ code {
     padding: 2px 5px;
 }
 
+pre {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow-x: auto;
+}
+
 pre code {
     display: block;
-    padding: 20px;
+    padding: 16px;
     font-size: inherit;
-    white-space: pre-wrap;
-    text-wrap: nowrap;
-    overflow-x: auto;
+    white-space: pre;
+    overflow-x: visible;
 }
 
 
@@ -503,4 +508,3 @@ body > footer {
         padding-left: 16px;
     }
 }
-

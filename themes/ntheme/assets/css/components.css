@@ -34,18 +34,6 @@
 
 /* Code block component */
 
-pre {
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    overflow-x: auto;
-}
-
-pre code {
-    padding: 16px;
-    white-space: pre;
-    overflow-x: visible;
-}
-
 :not(pre) > code {
     border-radius: 3px;
 }
@@ -281,5 +269,3 @@ header nav a.nav-item:focus-visible {
 .footer-attribution {
     margin-top: 6px;
 }
-
-
