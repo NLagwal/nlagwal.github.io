@@ -1,0 +1,17 @@
+name: Verify Actions
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify runner
+        run: echo "GitHub Actions is working"
