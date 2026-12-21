@@ -1,3 +1,4 @@
+# Production deployments are triggered manually.
 name: Deploy website
 
 on:
