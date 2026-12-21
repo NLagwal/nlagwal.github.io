@@ -1,6 +1,23 @@
-{{ define "title" }}404{{ end }}
+{{ define "title" }}404 — Page not found | {{ .Site.Title }}{{ end }}
 
 {{ define "main" }}
-<h1>404</h1>
-<h2>ʕノ•ᴥ•ʔノ ︵ ┻━┻</h2>
+<section class="error-page" aria-label="Page not found">
+
+  <p class="error-code">404</p>
+
+  <h1>Not every road leads somewhere.</h1>
+
+  <p class="error-description">
+    This one ends here. There are others worth exploring.
+  </p>
+
+  <div class="error-navigation">
+    <a href="{{ .Site.Home.RelPermalink }}">← Back home</a>
+
+    {{ with .Site.GetPage "/posts" }}
+      <a href="{{ .RelPermalink }}">Explore writings →</a>
+    {{ end }}
+  </div>
+
+</section>
 {{ end }}

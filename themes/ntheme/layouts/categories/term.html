@@ -1,0 +1,11 @@
+{{ define "main" }}
+
+<h1>{{ .Title }}</h1>
+
+{{ partial "writing/categories.html" . }}
+
+{{ $posts := where .Pages "Section" "posts" }}
+
+{{ partial "writing/archive.html" $posts }}
+
+{{ end }}

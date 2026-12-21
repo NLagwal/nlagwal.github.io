@@ -1,6 +1,14 @@
-<!-- https://github.com/jmooring/hugo-testing/blob/hugo-forum-topic-40998/layouts/_default/_markup/render-codeblock-katex.html -->
 {{ .Page.Store.Set "hasCodeBlock" true }}
-
-<!-- https://www.veriphor.com/articles/code-block-render-hooks/ -->
 {{ $result := transform.HighlightCodeBlock . }}
-{{ $result.Wrapped }}
+
+<div class="code-block">
+  <div class="code-toolbar">
+    <span class="code-language">{{ default "text" .Type }}</span>
+    <button type="button"
+            class="code-copy"
+            data-code="{{ .Inner }}"
+            hidden>Copy</button>
+  </div>
+
+  {{ $result.Wrapped }}
+</div>

@@ -2,11 +2,12 @@
 title = "Engineering at the Edge: Systems, Intelligence and Open Source"
 date = 2026-12-21
 draft = false
+toc = true
 description = "An exploration of systems engineering, artificial intelligence, and open-source development."
 tags = ["linux", "systems", "ai", "engineering"]
+categories = ["Technology"]
 +++
 
-# Engineering at the Edge
 
 {{< figure
     src="/images/pr-33319.png"

@@ -1,0 +1,33 @@
+{{ define "main" }}
+
+<h1>{{ .Title }}</h1>
+
+{{ .Content }}
+
+<div class="project-list">
+
+  {{ range .RegularPages.ByWeight }}
+
+    <article class="project-entry">
+
+      <h2>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </h2>
+
+      {{ with .Description }}
+        <p>{{ . }}</p>
+      {{ end }}
+
+      {{ with .Params.technologies }}
+        <div class="project-technologies">
+          {{ delimit . " · " }}
+        </div>
+      {{ end }}
+
+    </article>
+
+  {{ end }}
+
+</div>
+
+{{ end }}

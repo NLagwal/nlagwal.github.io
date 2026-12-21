@@ -1,11 +1,15 @@
+baseURL = "https://nlagwal.github.io/"
+enableRobotsTXT = true
 theme = "ntheme"
 title = "Nakul Lagwal"
 
 [params]
+images = ["images/social/default.png"]
+favicon = "/favicon.svg"
 title = "Nakul Lagwal"
 description = "Systems engineering and AI"
 themeStyle = "original"
-generateSocialCard = false
+generateSocialCard = true
 dateFormat = "2006-01-02"
 
 [params.author]

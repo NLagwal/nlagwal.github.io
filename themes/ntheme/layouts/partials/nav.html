@@ -30,6 +30,15 @@
 
       {{ $active = or $exact (.IsAncestor $current) }}
 
+      {{/* Treat category pages as part of Writing */}}
+      {{ if eq .Section "posts" }}
+        {{ with $.Site.GetPage "/categories" }}
+          {{ if hasPrefix $current.RelPermalink .RelPermalink }}
+            {{ $active = true }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+
     {{ else }}
 
       {{ $populated = ne (strings.TrimSpace .Plain) "" }}

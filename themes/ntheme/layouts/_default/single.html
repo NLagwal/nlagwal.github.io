@@ -9,19 +9,34 @@
   <article class="article-content">
 
     {{ if not .Params.menu }}
+
+    {{ if eq .Section "posts" }}
+      {{ with .GetTerms "categories" }}
+        <div class="article-categories">
+          {{ range . }}
+            <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+          {{ end }}
+        </div>
+      {{ end }}
+    {{ end }}
+
     <h1>{{ .Title }}</h1>
 
     <p class="byline">
-      <time datetime='{{ .Date.Format "2006-01-02" }}'>
-        {{ .Date.Format (default "2006-01-02" .Site.Params.dateFormat) }}
-      </time>
-      {{ with .Params.author }}· {{ . }}{{ end }}
+      {{ if not .Date.IsZero }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">
+          {{ .Date.Format (default "2006-01-02" .Site.Params.dateFormat) }}
+        </time>
+      {{ end }}
+
+      {{ with .Params.author }} · {{ . }}{{ end }}
     </p>
+
     {{ end }}
 
-    <content>
+    <div class="prose">
       {{ .Content }}
-    </content>
+    </div>
 
     <p>
       {{ range (.GetTerms "tags") }}
@@ -40,6 +55,8 @@
         </p>
       {{ end }}
     {{ end }}
+
+    {{ partial "writing/pagination.html" . }}
 
   </article>
 </div>

@@ -1,0 +1,46 @@
+{{ $current := . }}
+
+{{ if eq .Section "posts" }}
+  {{ with .GetTerms "categories" }}
+    {{ $category := index . 0 }}
+    {{ $pages := where $category.Pages "Section" "posts" }}
+    {{ $pages = $pages.ByDate }}
+
+    {{ $older := false }}
+    {{ $newer := false }}
+
+    {{ range $i, $page := $pages }}
+      {{ if eq $page.RelPermalink $current.RelPermalink }}
+
+        {{ if gt $i 0 }}
+          {{ $older = index $pages (sub $i 1) }}
+        {{ end }}
+
+        {{ if lt (add $i 1) (len $pages) }}
+          {{ $newer = index $pages (add $i 1) }}
+        {{ end }}
+
+      {{ end }}
+    {{ end }}
+
+    {{ if or $older $newer }}
+      <nav class="article-pagination" aria-label="Related article navigation">
+
+        {{ with $older }}
+          <a class="article-older" href="{{ .RelPermalink }}" rel="prev">
+            <span class="pagination-label">← Older article</span>
+            <span class="pagination-title">{{ .Title }}</span>
+          </a>
+        {{ end }}
+
+        {{ with $newer }}
+          <a class="article-newer" href="{{ .RelPermalink }}" rel="next">
+            <span class="pagination-label">Newer article →</span>
+            <span class="pagination-title">{{ .Title }}</span>
+          </a>
+        {{ end }}
+
+      </nav>
+    {{ end }}
+  {{ end }}
+{{ end }}

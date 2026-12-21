@@ -1,0 +1,33 @@
+<div class="writing-archive">
+
+  {{ range .GroupByDate "2006" "desc" }}
+
+    <section class="writing-year">
+
+      <h2>{{ .Key }}</h2>
+
+      <ul class="writing-list">
+
+        {{ range .Pages }}
+
+          <li>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">
+              {{ .Date.Format "02 Jan" }}
+            </time>
+
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </li>
+
+        {{ end }}
+
+      </ul>
+
+    </section>
+
+  {{ else }}
+
+    <p>No writings published yet.</p>
+
+  {{ end }}
+
+</div>

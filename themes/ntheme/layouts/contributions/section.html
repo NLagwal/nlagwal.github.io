@@ -1,0 +1,68 @@
+{{ define "main" }}
+
+<h1>{{ .Title }}</h1>
+
+{{ .Content }}
+
+<div class="repository-list">
+
+  {{ range hugo.Data.contributions.repositories }}
+
+    <section class="repository-group">
+
+      <div class="repository-header">
+
+        <div class="repository-heading">
+          <h2>
+            <a href="{{ .url }}">{{ .name }}</a>
+          </h2>
+
+        </div>
+
+        <div class="repository-technologies">
+          {{ delimit .technologies " · " }}
+        </div>
+
+      </div>
+
+      <ul class="contribution-list">
+
+        {{ range .contributions }}
+
+          <li class="contribution-entry">
+
+            <div class="contribution-heading">
+
+              <a class="contribution-link" href="{{ .url }}">
+                <span class="contribution-reference">
+                  {{ .reference }}
+                </span>
+
+                <span class="contribution-title">
+                  {{ .title }}
+                </span>
+              </a>
+
+
+            </div>
+
+            {{ with .description }}
+              <p class="contribution-description">
+                {{ . }}
+              </p>
+            {{ end }}
+
+
+          </li>
+
+        {{ end }}
+
+      </ul>
+
+    </section>
+
+  {{ end }}
+
+</div>
+
+{{ end }}

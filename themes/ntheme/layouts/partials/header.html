@@ -1,6 +1,6 @@
 <a class="skip-link" href="#main-content">{{ i18n "skip-link" }}</a>
 
-<a href="{{ relURL .Site.Home.RelPermalink }}" class="title"><h1>{{ .Site.Title }}</h1></a>
-<nav>{{- partial "nav.html" . -}}</nav>
+<a href="{{ relURL .Site.Home.RelPermalink }}" class="title"><span class="site-name"><span class="site-mark" aria-hidden="true">~<span class="site-mark-slash">/</span></span> {{ .Site.Title }}</span></a>
+<nav aria-label="Primary navigation">{{- partial "nav.html" . -}}</nav>
 
 

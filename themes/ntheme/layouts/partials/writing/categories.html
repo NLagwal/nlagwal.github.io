@@ -1,0 +1,27 @@
+{{ $current := .RelPermalink }}
+
+<nav class="writing-categories" aria-label="Writing categories">
+
+  {{ with .Site.GetPage "/posts" }}
+    <a href="{{ .RelPermalink }}"
+       class="category-item{{ if .RegularPagesRecursive }} category-populated{{ end }}{{ if eq $current .RelPermalink }} category-active{{ end }}"
+       {{ if eq $current .RelPermalink }}aria-current="page"{{ end }}>
+      All
+    </a>
+  {{ end }}
+
+  {{ range .Site.Taxonomies.categories }}
+
+    {{ $posts := where .Page.Pages "Section" "posts" }}
+
+    {{ if $posts }}
+      <a href="{{ .Page.RelPermalink }}"
+         class="category-item category-populated{{ if eq $current .Page.RelPermalink }} category-active{{ end }}"
+         {{ if eq $current .Page.RelPermalink }}aria-current="page"{{ end }}>
+        {{- .Page.LinkTitle -}}
+      </a>
+    {{ end }}
+
+  {{ end }}
+
+</nav>

@@ -1,0 +1,39 @@
+repositories:
+
+  - name: "llama.cpp"
+    url: "https://github.com/ggml-org/llama.cpp"
+    technologies:
+      - "C++"
+      - "LLM inference"
+      - "Jinja"
+
+    contributions:
+
+      - reference: "#33370"
+        title: "Fix negative string indexing"
+        description: "Implemented negative string subscripts in the native Jinja runtime."
+        url: "https://github.com/ggml-org/llama.cpp/pull/33370"
+        status: "Merged"
+        date: "2026-11-30"
+
+      - reference: "#33319"
+        title: "Fix zero-count string replacements"
+        description: "Corrected replacement behaviour and added regression tests."
+        url: "https://github.com/ggml-org/llama.cpp/pull/33319"
+        status: "Merged"
+        date: "2026-11-30"
+
+  - name: "btop"
+    url: "https://github.com/aristocratos/btop"
+    technologies:
+      - "C++"
+      - "System monitoring"
+      - "macOS"
+
+    contributions:
+
+      - reference: "v1.4.8"
+        title: "Fix Intel Mac build regression"
+        description: "Restricted Apple Silicon GPU support to compatible architectures."
+        url: "https://github.com/aristocratos/btop/releases/tag/v1.4.8"
+        status: "Released"
