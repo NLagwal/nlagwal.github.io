@@ -2,4 +2,4 @@
 title = "Open Source"
 +++
 
-Selected contributions to upstream open-source software.
+Some of my contributions to open-source software, mostly projects I use myself.

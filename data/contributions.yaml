@@ -2,38 +2,76 @@ repositories:
 
   - name: "llama.cpp"
     url: "https://github.com/ggml-org/llama.cpp"
-    technologies:
-      - "C++"
-      - "LLM inference"
-      - "Jinja"
+    technologies: ["C++", "LLM inference", "Jinja"]
 
     contributions:
+
+      - reference: "#33433"
+        title: "Support string iteration in Jinja"
+        description: "Added support for iterating over strings in Jinja for loops."
+        url: "https://github.com/ggml-org/llama.cpp/pull/33433"
 
       - reference: "#33370"
         title: "Fix negative string indexing"
-        description: "Implemented negative string subscripts in the native Jinja runtime."
+        description: "Added support for negative string indices in the native Jinja runtime, correcting its behaviour to match Python."
         url: "https://github.com/ggml-org/llama.cpp/pull/33370"
-        status: "Merged"
-        date: "2026-11-30"
 
       - reference: "#33319"
         title: "Fix zero-count string replacements"
-        description: "Corrected replacement behaviour and added regression tests."
+        description: "Fixed the replace filter incorrectly replacing every occurrence when the replacement count was zero."
         url: "https://github.com/ggml-org/llama.cpp/pull/33319"
-        status: "Merged"
-        date: "2026-11-30"
 
-  - name: "btop"
-    url: "https://github.com/aristocratos/btop"
-    technologies:
-      - "C++"
-      - "System monitoring"
-      - "macOS"
+  - name: "Uproot"
+    url: "https://github.com/scikit-hep/uproot"
+    technologies: ["Python", "Scientific computing", "Compression"]
 
     contributions:
 
-      - reference: "v1.4.8"
+      - reference: "#1858"
+        title: "Correct ZSTD compression levels"
+        description: "Fixed ZSTD compression level handling to match ROOT's doubled-level convention."
+        url: "https://github.com/scikit-hep/uproot/pull/1858"
+
+  - name: "btop"
+    url: "https://github.com/aristocratos/btop"
+    technologies: ["C++", "System monitoring", "macOS"]
+
+    contributions:
+
+      - reference: "#1648"
         title: "Fix Intel Mac build regression"
-        description: "Restricted Apple Silicon GPU support to compatible architectures."
-        url: "https://github.com/aristocratos/btop/releases/tag/v1.4.8"
-        status: "Released"
+        description: "Fixed a build regression on Intel Macs by restricting Apple Silicon GPU support to compatible architectures."
+        url: "https://github.com/aristocratos/btop/pull/1648"
+
+  - name: "pi.nvim"
+    url: "https://github.com/pablopunk/pi.nvim"
+    technologies: ["Lua", "Neovim", "AI tooling"]
+
+    contributions:
+
+      - reference: "#30"
+        title: "Statusline backend and integration improvements"
+        description: "Added a statusline UI backend, an on_text callback and silent reloads."
+        url: "https://github.com/pablopunk/pi.nvim/pull/30"
+
+  - name: "Dux Shell"
+    url: "https://github.com/duxlabs-dev/dux-shell"
+    technologies: ["Linux", "Wayland", "Gentoo"]
+
+    contributions:
+
+      - reference: "#4043"
+        title: "Update Gentoo package mappings"
+        description: "Updated distribution-specific package mappings for Gentoo."
+        url: "https://github.com/duxlabs-dev/dux-shell/pull/4043"
+
+  - name: "sway-gentoo"
+    url: "https://github.com/dhaneshdutta/sway-gentoo"
+    technologies: ["Gentoo", "Wayland", "Sway"]
+
+    contributions:
+
+      - reference: "#1"
+        title: "Remove duplicate flags"
+        description: "Cleaned up redundant flags."
+        url: "https://github.com/dhaneshdutta/sway-gentoo/pull/1"
