@@ -14,17 +14,37 @@ name = "Nakul Lagwal"
 [[menus.main]]
 name = "Home"
 url = "/"
-weight = 1
+weight = 10
 
 [[menus.main]]
-name = "Blog"
+name = "Projects"
+url = "/projects/"
+weight = 20
+
+[[menus.main]]
+name = "Open Source"
+url = "/contributions/"
+weight = 30
+
+[[menus.main]]
+name = "Writing"
 url = "/posts/"
-weight = 2
+weight = 40
 
 [[menus.main]]
-name = "GitHub"
-url = "https://github.com/NLagwal"
-weight = 3
+name = "Interests"
+url = "/interests/"
+weight = 50
+
+[[menus.main]]
+name = "Résumé"
+url = "/resume/"
+weight = 60
 
 [markup.highlight]
 noClasses = false
+
+[params.links]
+github = "https://github.com/NLagwal"
+linkedin = ""
+email = ""

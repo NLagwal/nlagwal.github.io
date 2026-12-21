@@ -1,10 +1,33 @@
-{{ $copyright := .Site.Copyright }}
-{{ $madeWith := .Site.Params.madeWith }}
+<div class="footer-links">
 
-{{ if or $copyright $madeWith }}
-  <small>
-    {{ with $copyright }}{{ . }}{{ end }}
-    {{ if and $copyright $madeWith }} | {{ end }}
-    {{ with $madeWith }}{{ markdownify . }}{{ end }}
-  </small>
+  {{ with .Site.Params.links.github }}
+    <a href="{{ . }}">GitHub</a>
+  {{ end }}
+
+  {{ with .Site.Params.links.linkedin }}
+    <a href="{{ . }}">LinkedIn</a>
+  {{ end }}
+
+  {{ with .Site.Params.links.email }}
+    <a href="mailto:{{ . }}">Email</a>
+  {{ end }}
+
+  {{ with .Site.Home.OutputFormats.Get "rss" }}
+    <a href="{{ .RelPermalink }}">RSS</a>
+  {{ end }}
+
+</div>
+
+<div class="footer-copyright">
+  {{ with .Site.Copyright }}
+    {{ . }}
+  {{ else }}
+    © {{ now.Year }} {{ .Site.Title }}
+  {{ end }}
+</div>
+
+{{ with .Site.Params.madeWith }}
+  <div class="footer-attribution">
+    {{ markdownify . }}
+  </div>
 {{ end }}

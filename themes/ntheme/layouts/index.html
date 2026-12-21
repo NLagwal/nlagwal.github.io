@@ -1,3 +1,89 @@
 {{ define "main" }}
-{{ .Content }}
+
+<section class="home-intro">
+  {{ .Content }}
+</section>
+
+{{ with .Site.GetPage "/posts" }}
+
+  {{ $posts := .RegularPagesRecursive.ByDate.Reverse }}
+
+  {{ $featured := first 2 (where $posts "Params.featured" true) }}
+
+  {{ $recent := first 5 (complement $featured $posts) }}
+
+  {{ with $featured }}
+    <section class="home-featured">
+
+      <h2>Selected writings</h2>
+
+      <ul class="home-featured-list">
+        {{ range . }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+
+          {{ with .Description }}
+            <p>{{ . }}</p>
+          {{ end }}
+        </li>
+        {{ end }}
+      </ul>
+
+    </section>
+  {{ end }}
+
+  {{ with $recent }}
+    <section class="home-recent">
+
+      <h2>Recent writings</h2>
+
+      <ul class="home-recent-list">
+        {{ range . }}
+          <li>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">
+              {{ .Date.Format "Jan 02, 2006" }}
+            </time>
+
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </li>
+        {{ end }}
+      </ul>
+
+    </section>
+  {{ end }}
+
+  {{ if $posts }}
+    <p>
+      <a href="{{ .RelPermalink }}">All writings →</a>
+    </p>
+  {{ end }}
+
+{{ end }}
+
+<section class="home-elsewhere">
+
+  <h2>Elsewhere</h2>
+
+  <div class="home-elsewhere-links">
+
+    {{ with .Site.Params.links.github }}
+      <a href="{{ . }}">GitHub</a>
+    {{ end }}
+
+    {{ with .Site.GetPage "/interests/music" }}
+      <a href="{{ .RelPermalink }}">Music</a>
+    {{ end }}
+
+    {{ with .Site.GetPage "/interests/photography" }}
+      <a href="{{ .RelPermalink }}">Photography</a>
+    {{ end }}
+
+    {{ with .Site.GetPage "/interests" }}
+      <a href="{{ .RelPermalink }}">Other interests</a>
+    {{ end }}
+
+  </div>
+
+</section>
+
 {{ end }}

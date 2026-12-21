@@ -1,12 +1,57 @@
+{{ $current := . }}
+
 {{ range .Site.Menus.main.ByWeight }}
-  <a href="{{ .URL }}">{{ .Name }}</a>
+
+  {{ $populated := false }}
+  {{ $active := false }}
+  {{ $exact := false }}
+
+  {{ $target := .Page }}
+
+  {{ if and (not $target) (hasPrefix .URL "/") }}
+    {{ $target = $.Site.GetPage (path.Clean .URL) }}
+  {{ end }}
+
+  {{ with $target }}
+
+    {{ $exact = eq .RelPermalink $current.RelPermalink }}
+    {{ $active = $exact }}
+
+    {{ if .IsHome }}
+
+      {{ $populated = true }}
+
+    {{ else if .IsSection }}
+
+      {{ $populated = or
+        (gt (len .RegularPagesRecursive) 0)
+        (ne (strings.TrimSpace .Plain) "")
+      }}
+
+      {{ $active = or $exact (.IsAncestor $current) }}
+
+    {{ else }}
+
+      {{ $populated = ne (strings.TrimSpace .Plain) "" }}
+
+    {{ end }}
+
+  {{ end }}
+
+  <a href="{{ .URL }}"
+     class="nav-item{{ if $populated }} nav-populated{{ end }}{{ if $active }} nav-active{{ end }}"
+     {{ if $exact }}aria-current="page"{{ else if $active }}aria-current="location"{{ end }}
+     {{ if and $target (not $populated) }}title="No content yet"{{ end }}>
+    {{- .Name -}}
+  </a>
+
 {{ end }}
 
-{{ with .Site.Home.OutputFormats.Get "rss" }}
-  <a href="{{ .RelPermalink }}">RSS</a>
-{{ end }}
+
+<!-- Language navigation -->
 
 {{ $translations := dict }}
+
 {{ range .Translations }}
   {{ $translations = merge $translations (dict .Language.Name .) }}
 {{ end }}

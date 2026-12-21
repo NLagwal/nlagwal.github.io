@@ -708,3 +708,137 @@ select:focus-visible {
     }
 }
 
+
+/* Waybar-inspired navigation states */
+
+header nav a.nav-item {
+    display: inline-block;
+    padding: 3px 0;
+    margin-right: 12px;
+
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
+
+    transition:
+        color 120ms ease,
+        border-color 120ms ease;
+}
+
+/* Occupied section */
+
+header nav a.nav-populated {
+    color: var(--text);
+    border-bottom-color: var(--text);
+}
+
+/* Current section */
+
+header nav a.nav-active {
+    color: var(--link);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+}
+
+/* Hover */
+
+header nav a.nav-item:hover,
+header nav a.nav-item:focus-visible {
+    color: var(--link);
+    text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header nav a.nav-item {
+        transition: none;
+    }
+}
+
+
+/* Footer links and metadata */
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+}
+
+.footer-copyright,
+.footer-attribution {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+}
+
+.footer-attribution {
+    margin-top: 6px;
+}
+
+
+/* Homepage */
+
+.home-intro {
+    margin-bottom: 2rem;
+}
+
+.home-featured,
+.home-recent,
+.home-elsewhere {
+    margin-top: 2rem;
+}
+
+.home-featured-list,
+.home-recent-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+.home-featured-list li {
+    margin-bottom: 1rem;
+}
+
+.home-featured-list p {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    margin: 0.25rem 0 0;
+}
+
+.home-recent-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.home-recent-list time {
+    flex: 0 0 110px;
+}
+
+.home-elsewhere-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+@media (max-width: 480px) {
+    .home-recent-list li {
+        display: block;
+    }
+
+    .home-recent-list time {
+        display: block;
+    }
+}
+
