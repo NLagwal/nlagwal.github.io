@@ -1,0 +1,30 @@
+{{ range .Site.Menus.main.ByWeight }}
+  <a href="{{ .URL }}">{{ .Name }}</a>
+{{ end }}
+
+{{ with .Site.Home.OutputFormats.Get "rss" }}
+  <a href="{{ .RelPermalink }}">RSS</a>
+{{ end }}
+
+{{ $translations := dict }}
+{{ range .Translations }}
+  {{ $translations = merge $translations (dict .Language.Name .) }}
+{{ end }}
+
+{{ $currentLanguage := .Language.Name }}
+
+{{ range hugo.Sites }}
+  {{ $language := .Language }}
+
+  {{ if ne $language.Name $currentLanguage }}
+    {{ with index $translations $language.Name }}
+      <a href="{{ .RelPermalink }}">{{ $language.Label }}</a>
+    {{ else }}
+      {{ if not $.Site.Params.hideUntranslated }}
+        <a class="disabled" role="link" aria-disabled="true">
+          {{ $language.Label }}
+        </a>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}

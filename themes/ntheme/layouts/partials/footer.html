@@ -1,0 +1,10 @@
+{{ $copyright := .Site.Copyright }}
+{{ $madeWith := .Site.Params.madeWith }}
+
+{{ if or $copyright $madeWith }}
+  <small>
+    {{ with $copyright }}{{ . }}{{ end }}
+    {{ if and $copyright $madeWith }} | {{ end }}
+    {{ with $madeWith }}{{ markdownify . }}{{ end }}
+  </small>
+{{ end }}
