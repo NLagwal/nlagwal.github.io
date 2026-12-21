@@ -4,7 +4,7 @@ body {
   padding: 20px;
   max-width: 720px;
   text-align: left;
-  background-color: #1d1f27;
+  background-color: #1D1A20;
   word-wrap: break-word;
   overflow-wrap: break-word;
   line-height: 1.5;
@@ -178,3 +178,136 @@ figcaption > p {
   font-style: italic;
   color: #ccc;
 }
+
+/* Optional article table of contents */
+
+.article-content {
+    min-width: 0;
+}
+
+.article-toc {
+    margin-bottom: 2rem;
+    font-size: 0.85em;
+}
+
+.article-toc nav ul {
+    padding-left: 1.25rem;
+    margin: 0.5rem 0;
+}
+
+.article-toc nav a {
+    margin: 0;
+}
+
+.article-toc nav li {
+    margin-bottom: 0.35rem;
+}
+
+/* Two-column layout on sufficiently wide screens */
+@media (min-width: 1000px) {
+
+    body:has(.article-layout--with-toc) {
+        max-width: 1000px;
+    }
+
+    .article-layout--with-toc {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 220px;
+        grid-template-areas: "article toc";
+        gap: 2rem;
+        align-items: start;
+    }
+
+    .article-content {
+        grid-area: article;
+    }
+
+    .article-toc {
+        grid-area: toc;
+        margin-bottom: 0;
+    }
+}
+
+@media (min-width: 1000px) {
+    .article-toc {
+        position: sticky;
+        top: 24px;
+        align-self: start;
+        max-height: calc(100vh - 48px);
+        overflow-y: auto;
+    }
+}
+
+/* Structural separators */
+
+body > header {
+    border-bottom: 1px solid var(--text-color);
+    border-bottom-color: color-mix(
+        in srgb, currentColor 18%, transparent
+    );
+    padding-bottom: 16px;
+    margin-bottom: 32px;
+}
+
+body > footer:not(:empty) {
+    border-top: 1px solid color-mix(
+        in srgb, currentColor 18%, transparent
+    );
+    padding-top: 16px;
+    margin-top: 40px;
+}
+
+@media (min-width: 1000px) {
+    .article-toc {
+        border-left: 1px solid color-mix(
+            in srgb, currentColor 18%, transparent
+        );
+        padding-left: 16px;
+    }
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid color-mix(
+        in srgb, currentColor 18%, transparent
+    );
+    margin: 2rem 0;
+}
+
+/* Full-width structural boundaries */
+
+body > header {
+    display: block;
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 16px;
+}
+
+body > main {
+    display: block;
+    border-top: 1px solid currentColor;
+    border-top-color: color-mix(
+        in srgb, currentColor 30%, transparent
+    );
+    padding-top: 24px;
+}
+
+body > footer {
+    display: block;
+    clear: both;
+    width: 100%;
+    box-sizing: border-box;
+    border-top: 1px solid currentColor;
+    border-top-color: color-mix(
+        in srgb, currentColor 30%, transparent
+    );
+    margin-top: 40px;
+    padding-top: 16px;
+}
+
+/* Restrict column layout to the article container */
+
+.article-layout {
+    width: 100%;
+}
+
