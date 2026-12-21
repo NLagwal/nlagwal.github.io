@@ -1,29 +1,42 @@
 name = "ntheme"
 license = "MIT"
-licenselink = "https://github.com/clente/hugo-bearcub/blob/master/LICENSE"
-description = "A lightweight Hugo theme based on Bear Blog and Hugo Bear Blog. It is free, multilingual, optimized for search engines, no-nonsense, responsive, light, and fast. Really fast."
+licenselink = "https://github.com/NLagwal/nlagwal.github.io/blob/master/themes/ntheme/LICENSE"
 
-# The home page of the theme, where the source can be found.
-homepage = "https://github.com/clente/hugo-bearcub"
+description = "A minimal, accessible Hugo theme for a personal engineering website."
 
-# If you have a running demo of the theme.
-demosite = "https://clente.github.io/hugo-bearcub"
+homepage = "https://nlagwal.github.io/"
+demosite = "https://nlagwal.github.io/"
 
-tags = ["blog", "responsive", "minimal", "personal", "dark", "multilingual"]
-features = ["favicon", "seo", "no javascript", "rss", "social cards"]
+tags = [
+    "minimal",
+    "personal",
+    "blog",
+    "portfolio",
+    "responsive",
+    "dark",
+    "light"
+]
 
-# If the theme has a single author
+features = [
+    "accessible navigation",
+    "self-hosted typography",
+    "automatic color schemes",
+    "syntax highlighting",
+    "social cards",
+    "rss",
+    "progressive enhancement"
+]
+
 [author]
-    name = "Caio Lente"
-    homepage = "https://lente.dev"
+name = "Nakul Lagwal"
+homepage = "https://nlagwal.github.io/"
 
-# If porting an existing theme
 [original]
-    author = "Jan Raasch"
-    homepage = "https://www.janraasch.com"
-    repo = "https://github.com/janraasch/hugo-bearblog"
+author = "Caio Lente"
+homepage = "https://lente.dev"
+repo = "https://github.com/clente/hugo-bearcub"
 
-# Hugo versions the theme supports
 [module]
   [module.hugoVersion]
-    min = "0.90"
+    min = "0.163.3"
+    extended = true
