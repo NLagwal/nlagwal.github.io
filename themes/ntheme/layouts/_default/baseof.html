@@ -11,11 +11,18 @@
   {{- partial "seo_tags.html" . -}}
   <meta name="referrer" content="no-referrer-when-downgrade" />
 
-  {{ $style := print (default "original" .Site.Params.themeStyle) ".css" | resources.Get | minify }}
+  {{ $styles := slice
+    (resources.Get "css/foundation.css")
+    (resources.Get "css/components.css")
+    (resources.Get "css/pages.css")
+    (resources.Get "css/articles.css")
+    (resources.Get "css/identity.css")
+  }}
+  {{ $style := $styles | resources.Concat "css/ntheme.css" | minify }}
   <link href="{{ $style.RelPermalink }}" rel="stylesheet">
 
   {{ if (.Page.Store.Get "hasCodeBlock") }}
-    {{ $syntax := resources.Get "syntax.css" | minify }}
+    {{ $syntax := resources.Get "css/syntax.css" | minify }}
     <link href="{{ $syntax.RelPermalink }}" rel="stylesheet">
   {{ end }}
 

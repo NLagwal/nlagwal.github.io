@@ -1,0 +1,49 @@
+/* Error page */
+
+.error-page {
+    padding: clamp(3rem, 8vh, 6rem) 0;
+}
+
+.error-code {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: clamp(5rem, 16vw, 9rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: var(--accent);
+}
+
+.error-page h1 {
+    margin: 1.5rem 0 0.75rem;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    line-height: 1.4;
+}
+
+.error-description {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.error-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+}
+
+
+/* Site identity */
+
+.title .site-mark {
+    color: var(--text);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.title .site-mark-slash {
+    color: #DC143C;
+    font-weight: inherit;
+}

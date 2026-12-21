@@ -8,7 +8,6 @@ images = ["images/social/default.png"]
 favicon = "/favicon.svg"
 title = "Nakul Lagwal"
 description = "Systems engineering and AI"
-themeStyle = "original"
 generateSocialCard = true
 dateFormat = "2006-01-02"
 
