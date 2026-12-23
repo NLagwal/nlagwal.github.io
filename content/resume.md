@@ -5,8 +5,8 @@ pdf = "/resume.pdf"
 description = "Education, professional experience, projects and technical skills."
 +++
 
-I build AI and ML systems, primarily working with language models,
-local inference and hybrid decision pipelines.
+I'm a computer science undergraduate working mostly in TypeScript, Python
+and Linux. I build web apps, LLM tooling and local inference setups.
 
 [Email](mailto:nakullagwal@gmail.com) ·
 [LinkedIn](https://linkedin.com/in/nakullagwal) ·
@@ -18,16 +18,15 @@ local inference and hybrid decision pipelines.
 
 **AI Engineer** · July 2026 – October 2026
 
-- Built the AI layer for a multi-tenant educational platform, bringing LLM inference costs down to ₹12 per student per month.
-- Implemented document-grounded tutoring, viva simulation, quiz generation and knowledge-gap diagnosis.
+- Built the AI layer for a multi-tenant educational platform: a three-tier generation pipeline with local quantized models, hosted JSON-schema fallbacks and semantic reranking.
+- Implemented section-scoped retrieval grounding with fail-closed responses and sanitized citations; shipped Socratic tutoring, viva simulation and quiz generation.
 
 ### Enicilion Experience Private Limited
 
-**Software Engineering Intern** · January 2026 – October 2026
+**Software Engineering Intern (Full-Stack & Systems)** · January 2026 – July 2026
 
-- Built Razorpay ticketing that processed over ₹10 lakh, with idempotency keys preventing duplicate charges.
-- Automated media optimization using Sharp and WebP, reducing payload sizes by 60%.
-- Hardened AWS EC2 servers and configured zero-downtime application reloads using PM2.
+- Built Razorpay webhook processing with idempotency keys: Redis `SET NX` locks, HMAC verification and a persistent idempotency table so retries cannot charge someone twice.
+- Worked across the TypeScript React/Vite frontend and Express/Prisma backend; deployed on AWS EC2 with a Sharp WebP media pipeline, JWT auth, Redis caching and rate limiting.
 
 ## Education
 
@@ -41,38 +40,40 @@ B.Tech in Computer Science and Engineering
 
 ### [Orion](/projects/orion/)
 
-Adaptive endurance coaching using fine-tuned language models and a dedicated machine-learning action router.
+Adaptive endurance coaching using a fine-tuned language model and a gradient-boosted action router.
 
-- Fine-tuned Qwen 2.5 3B using QLoRA.
-- Built a dataset of 2,230 training examples from PMData telemetry.
-- Improved held-out action-selection accuracy from 68.5% to 88.5% using a gradient-boosted router.
+- Built a 2,230-example dataset from PMData wearable telemetry and fine-tuned Qwen 2.5 3B with QLoRA.
+- On 235 held-out examples: 100% valid JSON, 99.1% schema-valid and 88.5% action accuracy with the router, against 68.5% for the LLM alone.
+- Exported 8-bit Q8 GGUF and ran local inference through `llama-server`.
+
+### [RedLine](https://github.com/NLagwal/RedLine)
+
+Voice red-teaming NPC for opt-in phone drills, built for the Twilio Voice AI Hackathon Track 2.
+
+- Plays a social-engineering attacker, fires a mid-call trap and breaks character to coach the caller.
+- Twilio Agent Connect, Gemini 2.5 Flash; inbound IVR menu and outbound calls from a web dashboard.
 
 ### [Luna](/projects/luna/)
 
-Campus RAG assistant combining deterministic fact retrieval, vector search and keyword search.
+Campus RAG assistant combining deterministic fact retrieval with vector and keyword search.
 
-- Achieved 50/50 on a curated factual QA evaluation using its deterministic retrieval path.
-- Containerized the application stack using Docker Compose.
+- Deterministic fact registry with fuzzy matching, plus ChromaDB dense search and BM25 ranking over campus documents.
+- FastAPI backend with fail-closed responses and a chat widget with input sanitization and streaming.
 
 [All projects →](/projects/)
 
 ## Open source
 
-Contributions to llama.cpp, Uproot, btop, pi.nvim, Dux Shell and other upstream projects.
+Merged PRs in llama.cpp (#33319, #33370, #33433 — Jinja template engine fixes with regression tests), uproot, btop, dux-shell and pi.nvim.
 
 [View contributions →](/contributions/)
 
-## Awards
-
-- Runner-up — Agentic AI Hackathon, Ulster University, UK.
-- Third place — Innovate with NVIDIA Hackathon, 2025.
-
 ## Technical skills
 
-**AI and inference:** LLM fine-tuning, QLoRA, Unsloth, GGUF quantization, llama.cpp, local inference, RAG, hybrid search, structured outputs.
+**Languages:** TypeScript, JavaScript, Python, C/C++, Rust, SQL (PostgreSQL), Bash.
 
-**Languages:** Python, C, C++, Rust, TypeScript, JavaScript, SQL, Bash.
+**Web and desktop:** Node.js, React, Express, Prisma, Tailwind CSS, Tauri.
 
-**Frameworks:** PyTorch, FastAPI, LangChain, React, Node.js, Express, Prisma, Tauri.
+**AI and agents:** Claude Code, Codex, MCP, LLM agents, tool calling, voice agents, Twilio Voice, RAG, llama.cpp, GGUF, Ollama / LM Studio, Unsloth, QLoRA.
 
-**Infrastructure:** Docker, AWS, Redis, PM2, Git, Linux.
+**Systems and infrastructure:** Linux (Gentoo daily driver, custom kernel), Docker, AWS EC2, Redis, PM2, Git, eBPF.
