@@ -35,11 +35,6 @@ url = "/posts/"
 weight = 40
 
 [[menus.main]]
-name = "Interests"
-url = "/interests/"
-weight = 50
-
-[[menus.main]]
 name = "Résumé"
 url = "/resume/"
 weight = 60
